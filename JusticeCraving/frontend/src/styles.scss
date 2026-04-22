@@ -1,0 +1,147 @@
+/* TailwindCSS Directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0A0A0A;
+  color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFC200;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CC9B00;
+}
+
+/* Glassmorphism utility class */
+.glass {
+  background: rgba(26, 26, 26, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 194, 0, 0.1);
+}
+
+.glass-card {
+  background: rgba(42, 42, 42, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 194, 0, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Premium Button Styles */
+.btn-primary {
+  @apply bg-gradient-to-r from-gold-500 to-gold-600 text-black font-semibold px-6 py-3 rounded-lg;
+  @apply hover:from-gold-600 hover:to-gold-700 transition-all duration-300;
+  @apply shadow-lg hover:shadow-gold transform hover:-translate-y-0.5;
+}
+
+.btn-secondary {
+  @apply bg-dark-card text-white border-2 border-gold-500 font-semibold px-6 py-3 rounded-lg;
+  @apply hover:bg-gold-500 hover:text-black transition-all duration-300;
+  @apply shadow-lg transform hover:-translate-y-0.5;
+}
+
+.btn-danger {
+  @apply bg-gradient-to-r from-deep-red-500 to-deep-red-600 text-white font-semibold px-6 py-3 rounded-lg;
+  @apply hover:from-deep-red-600 hover:to-deep-red-700 transition-all duration-300;
+  @apply shadow-lg hover:shadow-red transform hover:-translate-y-0.5;
+}
+
+/* Premium Input Styles */
+.input-field {
+  @apply w-full px-4 py-3 rounded-lg bg-dark-card border border-gray-700 text-white;
+  @apply focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20;
+  @apply transition-all duration-300;
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    to right,
+    #1A1A1A 0%,
+    #2A2A2A 20%,
+    #1A1A1A 40%,
+    #1A1A1A 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* Card Hover Effect */
+.card-hover {
+  @apply transition-all duration-300;
+  @apply hover:transform hover:-translate-y-2 hover:shadow-2xl;
+}
+
+/* Smooth Page Transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.3s ease-out;
+}
+
+/* Premium Badge */
+.badge-gold {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  @apply bg-gold-500/20 text-gold-500 border border-gold-500/30;
+}
+
+.badge-red {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  @apply bg-deep-red-500/20 text-deep-red-500 border border-deep-red-500/30;
+}
+
+/* Utility Classes */
+.text-gradient-gold {
+  @apply bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent;
+}
+
+.text-gradient-red {
+  @apply bg-gradient-to-r from-deep-red-400 to-deep-red-600 bg-clip-text text-transparent;
+}

@@ -1,0 +1,166 @@
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-md w-full space-y-8">
+        <!-- Header -->
+        <div class="text-center">
+          <div class="flex justify-center mb-4">
+            <div class="w-16 h-16 bg-gold-gradient rounded-xl flex items-center justify-center text-4xl">
+              🍔
+            </div>
+          </div>
+          <h2 class="text-4xl font-heading font-bold text-white mb-2">
+            Join <span class="text-gradient-gold">JusticeCraving</span>
+          </h2>
+          <p class="text-gray-400">
+            Create an account and start your culinary journey
+          </p>
+        </div>
+
+        <!-- Register Form -->
+        <div class="glass-card p-8">
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <!-- Username -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-gray-300 mb-2">Username</label>
+              <input
+                type="text"
+                formControlName="username"
+                class="input-field"
+                placeholder="Choose a username"
+              />
+              @if (registerForm.get('username')?.invalid && registerForm.get('username')?.touched) {
+                <p class="text-deep-red-500 text-sm mt-1">
+                  @if (registerForm.get('username')?.errors?.['required']) {
+                    Username is required
+                  } @else if (registerForm.get('username')?.errors?.['minlength']) {
+                    Username must be at least 3 characters
+                  }
+                </p>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+              <input
+                type="email"
+                formControlName="email"
+                class="input-field"
+                placeholder="Enter your email"
+              />
+              @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+                <p class="text-deep-red-500 text-sm mt-1">
+                  @if (registerForm.get('email')?.errors?.['required']) {
+                    Email is required
+                  } @else if (registerForm.get('email')?.errors?.['email']) {
+                    Please enter a valid email
+                  }
+                </p>
+              }
+            </div>
+
+            <!-- Full Name -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+              <input
+                type="text"
+                formControlName="fullName"
+                class="input-field"
+                placeholder="Enter your full name"
+              />
+              @if (registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched) {
+                <p class="text-deep-red-500 text-sm mt-1">Full name is required</p>
+              }
+            </div>
+
+            <!-- Phone Number -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+              <input
+                type="tel"
+                formControlName="phoneNumber"
+                class="input-field"
+                placeholder="Enter your phone number"
+              />
+              @if (registerForm.get('phoneNumber')?.invalid && registerForm.get('phoneNumber')?.touched) {
+                <p class="text-deep-red-500 text-sm mt-1">
+                  @if (registerForm.get('phoneNumber')?.errors?.['required']) {
+                    Phone number is required
+                  } @else if (registerForm.get('phoneNumber')?.errors?.['pattern']) {
+                    Please enter a valid phone number
+                  }
+                </p>
+              }
+            </div>
+
+            <!-- Address -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-gray-300 mb-2">Address</label>
+              <textarea
+                formControlName="address"
+                class="input-field"
+                rows="2"
+                placeholder="Enter your delivery address"
+              ></textarea>
+              @if (registerForm.get('address')?.invalid && registerForm.get('address')?.touched) {
+                <p class="text-deep-red-500 text-sm mt-1">Address is required</p>
+              }
+            </div>
+
+            <!-- Password -->
+            <div class="mb-6">
+              <label class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+              <input
+                type="password"
+                formControlName="password"
+                class="input-field"
+                placeholder="Create a password"
+              />
+              @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+                <p class="text-deep-red-500 text-sm mt-1">
+                  @if (registerForm.get('password')?.errors?.['required']) {
+                    Password is required
+                  } @else if (registerForm.get('password')?.errors?.['minlength']) {
+                    Password must be at least 6 characters
+                  }
+                </p>
+              }
+            </div>
+
+            <!-- Error Message -->
+            @if (errorMessage) {
+              <div class="mb-4 p-3 bg-deep-red-500/10 border border-deep-red-500/30 rounded-lg">
+                <p class="text-deep-red-500 text-sm">{{ errorMessage }}</p>
+              </div>
+            }
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              [disabled]="registerForm.invalid || loading"
+              class="w-full btn-primary py-3 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              @if (loading) {
+                <span>Creating Account...</span>
+              } @else {
+                <span>Create Account</span>
+              }
+            </button>
+          </form>
+
+          <!-- Divider -->
+          <div class="mt-6 mb-6 flex items-center">
+            <div class="flex-1 border-t border-gray-700"></div>
+            <span class="px-4 text-gray-500 text-sm">OR</span>
+            <div class="flex-1 border-t border-gray-700"></div>
+          </div>
+
+          <!-- Login Link -->
+          <p class="text-center text-gray-400">
+            Already have an account?
+            <a routerLink="/login" class="text-gold-500 hover:text-gold-400 font-semibold ml-1">
+              Login
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>

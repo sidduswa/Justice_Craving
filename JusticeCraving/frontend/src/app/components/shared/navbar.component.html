@@ -1,0 +1,101 @@
+<nav class="fixed top-0 left-0 right-0 z-50 glass">
+  <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center space-x-2">
+        <div class="w-10 h-10 bg-gold-gradient rounded-lg flex items-center justify-center">
+          <span class="text-2xl">🍔</span>
+        </div>
+        <span class="text-2xl font-heading font-bold text-gradient-gold">
+          JusticeCraving
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a routerLink="/" routerLinkActive="text-gold-500" [routerLinkActiveOptions]="{exact: true}"
+           class="text-white hover:text-gold-500 transition-colors duration-300 font-medium">
+          Home
+        </a>
+        <a routerLink="/menu" routerLinkActive="text-gold-500"
+           class="text-white hover:text-gold-500 transition-colors duration-300 font-medium">
+          Menu
+        </a>
+        
+        @if (isAuthenticated$ | async) {
+          <a routerLink="/orders" routerLinkActive="text-gold-500"
+             class="text-white hover:text-gold-500 transition-colors duration-300 font-medium">
+            My Orders
+          </a>
+        }
+      </div>
+
+      <!-- Right Side Actions -->
+      <div class="flex items-center space-x-4">
+        @if (isAuthenticated$ | async) {
+          <!-- Cart Icon -->
+          <a routerLink="/cart" class="relative group">
+            <div class="w-10 h-10 rounded-full bg-dark-card flex items-center justify-center hover:bg-gold-500 transition-colors duration-300">
+              <svg class="w-6 h-6 text-white group-hover:text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              </svg>
+              @if (cart$ | async; as cart) {
+                @if (cart.totalItems > 0) {
+                  <span class="absolute -top-1 -right-1 w-5 h-5 bg-deep-red-500 rounded-full flex items-center justify-center text-xs font-bold">
+                    {{ cart.totalItems }}
+                  </span>
+                }
+              }
+            </div>
+          </a>
+
+          <!-- Profile Dropdown -->
+          <div class="relative">
+            <button (click)="toggleProfileMenu()" 
+                    class="w-10 h-10 rounded-full bg-gold-gradient flex items-center justify-center text-black font-bold hover:shadow-gold transition-shadow duration-300">
+              {{ (currentUser$ | async)?.username?.charAt(0)?.toUpperCase() || 'U' }}
+            </button>
+            
+            @if (showProfileMenu()) {
+              <div class="absolute right-0 mt-2 w-48 glass-card shadow-xl">
+                <div class="px-4 py-3 border-b border-gold-500/20">
+                  <p class="text-sm font-semibold text-white">{{ (currentUser$ | async)?.fullName }}</p>
+                  <p class="text-xs text-gray-400">{{ (currentUser$ | async)?.email }}</p>
+                </div>
+                <a routerLink="/profile" (click)="closeProfileMenu()"
+                   class="block px-4 py-2 text-sm text-white hover:bg-gold-500/10 transition-colors duration-200">
+                  👤 My Profile
+                </a>
+                <a routerLink="/orders" (click)="closeProfileMenu()"
+                   class="block px-4 py-2 text-sm text-white hover:bg-gold-500/10 transition-colors duration-200">
+                  📦 My Orders
+                </a>
+                @if ((currentUser$ | async)?.role === 'ADMIN') {
+                  <a routerLink="/admin" (click)="closeProfileMenu()"
+                     class="block px-4 py-2 text-sm text-gold-500 hover:bg-gold-500/10 transition-colors duration-200">
+                    ⚡ Admin Panel
+                  </a>
+                }
+                <button (click)="logout()" 
+                        class="w-full text-left px-4 py-2 text-sm text-deep-red-500 hover:bg-deep-red-500/10 transition-colors duration-200">
+                  🚪 Logout
+                </button>
+              </div>
+            }
+          </div>
+        } @else {
+          <!-- Login/Register Buttons -->
+          <a routerLink="/login" class="btn-secondary text-sm px-4 py-2">
+            Login
+          </a>
+          <a routerLink="/register" class="btn-primary text-sm px-4 py-2">
+            Sign Up
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Spacer to prevent content from going under fixed navbar -->
+<div class="h-16"></div>

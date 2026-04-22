@@ -1,0 +1,99 @@
+<div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Header -->
+      <div class="mb-8">
+        <h1 class="text-4xl font-heading font-bold text-white mb-2">
+          Our <span class="text-gradient-gold">Menu</span>
+        </h1>
+        <p class="text-gray-400">Explore our delicious selection of premium dishes</p>
+      </div>
+
+      <!-- Search and Filters -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        <!-- Search Bar -->
+        <div class="md:col-span-2">
+          <div class="relative">
+            <input
+              type="text"
+              [(ngModel)]="searchQuery"
+              (ngModelChange)="onSearch()"
+              placeholder="Search for dishes..."
+              class="input-field pl-10"
+            />
+            <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div>
+          <select [(ngModel)]="selectedCategoryId" (ngModelChange)="onFilterChange()" class="input-field">
+            <option [value]="null">All Categories</option>
+            @for (category of categories; track category.id) {
+              <option [value]="category.id">{{ category.name }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Dietary Filter -->
+        <div>
+          <select [(ngModel)]="dietaryFilter" (ngModelChange)="onFilterChange()" class="input-field">
+            <option value="all">All Items</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Filters -->
+      <div class="flex flex-wrap gap-2 mb-8">
+        <button
+          (click)="showFeatured()"
+          [class.bg-gold-500]="filterMode === 'featured'"
+          [class.text-black]="filterMode === 'featured'"
+          class="px-4 py-2 rounded-lg bg-dark-card text-white hover:bg-gold-500 hover:text-black transition-colors duration-300"
+        >
+          ⭐ Featured
+        </button>
+        <button
+          (click)="showTopRated()"
+          [class.bg-gold-500]="filterMode === 'topRated'"
+          [class.text-black]="filterMode === 'topRated'"
+          class="px-4 py-2 rounded-lg bg-dark-card text-white hover:bg-gold-500 hover:text-black transition-colors duration-300"
+        >
+          🏆 Top Rated
+        </button>
+        <button
+          (click)="resetFilters()"
+          class="px-4 py-2 rounded-lg bg-dark-card text-white hover:bg-deep-red-500 transition-colors duration-300"
+        >
+          🔄 Reset
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      @if (loading) {
+        <app-loading-spinner />
+      }
+
+      <!-- Food Items Grid -->
+      @else if (filteredItems.length > 0) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          @for (item of filteredItems; track item.id) {
+            <app-food-card [foodItem]="item" />
+          }
+        </div>
+      }
+
+      <!-- Empty State -->
+      @else {
+        <div class="text-center py-16">
+          <div class="text-6xl mb-4">🍽️</div>
+          <h3 class="text-2xl font-heading font-semibold text-white mb-2">No items found</h3>
+          <p class="text-gray-400 mb-4">Try adjusting your filters or search query</p>
+          <button (click)="resetFilters()" class="btn-primary px-6 py-3">
+            Reset Filters
+          </button>
+        </div>
+      }
+    </div>

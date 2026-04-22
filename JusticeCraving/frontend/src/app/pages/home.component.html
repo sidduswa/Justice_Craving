@@ -1,0 +1,156 @@
+<!-- Hero Section -->
+    <section class="relative h-[600px] flex items-center justify-center overflow-hidden">
+      <!-- Background Gradient -->
+      <div class="absolute inset-0 bg-gradient-to-br from-dark-bg via-dark-surface to-dark-bg"></div>
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYzIwMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')]"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-10 text-center px-4 animate-fade-in">
+        <h1 class="text-5xl md:text-7xl font-heading font-bold mb-6">
+          <span class="text-gradient-gold">Justice</span>
+          <span class="text-white"> to Your </span>
+          <span class="text-gradient-red">Cravings</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+          Indulge in premium culinary experiences delivered to your doorstep.
+          Fast, fresh, and phenomenal.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a routerLink="/menu" class="btn-primary px-8 py-4 text-lg">
+            🍽️ Browse Menu
+          </a>
+          <a routerLink="/menu" class="btn-secondary px-8 py-4 text-lg">
+            ⭐ Featured Dishes
+          </a>
+        </div>
+      </div>
+
+      <!-- Floating Food Emojis -->
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-20 left-10 text-6xl animate-bounce-slow">🍕</div>
+        <div class="absolute top-40 right-20 text-6xl animate-bounce-slow" style="animation-delay: 0.5s;">🍔</div>
+        <div class="absolute bottom-20 left-20 text-6xl animate-bounce-slow" style="animation-delay: 1s;">🍰</div>
+        <div class="absolute bottom-40 right-10 text-6xl animate-bounce-slow" style="animation-delay: 1.5s;">🍜</div>
+      </div>
+    </section>
+
+    <!-- Featured Dishes -->
+    <section class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-heading font-bold text-white mb-4">
+          ⭐ Featured <span class="text-gradient-gold">Dishes</span>
+        </h2>
+        <p class="text-gray-400 text-lg">
+          Handpicked favorites that everyone loves
+        </p>
+      </div>
+
+      @if (featuredItems$ | async; as featured) {
+        @if (featured.loading) {
+          <app-loading-spinner />
+        } @else if (featured.data.length > 0) {
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            @for (item of featured.data; track item.id) {
+              <app-food-card [foodItem]="item" />
+            }
+          </div>
+        } @else {
+          <p class="text-center text-gray-400">No featured items available</p>
+        }
+      }
+
+      <div class="text-center mt-8">
+        <a routerLink="/menu" class="btn-secondary px-6 py-3">
+          View Full Menu →
+        </a>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-heading font-bold text-white mb-4">
+          Explore <span class="text-gradient-gold">Categories</span>
+        </h2>
+        <p class="text-gray-400 text-lg">
+          Find exactly what you're craving
+        </p>
+      </div>
+
+      @if (categories$ | async; as categoriesState) {
+        @if (categoriesState.loading) {
+          <app-loading-spinner />
+        } @else if (categoriesState.data.length > 0) {
+          <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            @for (category of categoriesState.data; track category.id) {
+              <a 
+                [routerLink]="['/menu']" 
+                [queryParams]="{category: category.id}"
+                class="glass-card p-6 text-center card-hover group"
+              >
+                <div class="text-4xl mb-3">
+                  {{ getCategoryEmoji(category.name) }}
+                </div>
+                <h3 class="text-white font-semibold group-hover:text-gold-500 transition-colors duration-300">
+                  {{ category.name }}
+                </h3>
+              </a>
+            }
+          </div>
+        }
+      }
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="bg-dark-surface py-16">
+      <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-heading font-bold text-white mb-4">
+            Why Choose <span class="text-gradient-gold">Us</span>?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gold-gradient flex items-center justify-center text-4xl">
+              ⚡
+            </div>
+            <h3 class="text-xl font-heading font-semibold text-white mb-2">Fast Delivery</h3>
+            <p class="text-gray-400">Hot and fresh food delivered to your door in under 30 minutes</p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gold-gradient flex items-center justify-center text-4xl">
+              👨‍🍳
+            </div>
+            <h3 class="text-xl font-heading font-semibold text-white mb-2">Expert Chefs</h3>
+            <p class="text-gray-400">Prepared by culinary experts using premium ingredients</p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gold-gradient flex items-center justify-center text-4xl">
+              💯
+            </div>
+            <h3 class="text-xl font-heading font-semibold text-white mb-2">Quality Guaranteed</h3>
+            <p class="text-gray-400">100% satisfaction guarantee or your money back</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="glass-card p-12 text-center">
+        <h2 class="text-4xl font-heading font-bold text-white mb-4">
+          Ready to <span class="text-gradient-gold">Satisfy</span> Your Cravings?
+        </h2>
+        <p class="text-gray-300 text-lg mb-8">
+          Join thousands of happy customers enjoying premium food delivery
+        </p>
+        <a routerLink="/menu" class="btn-primary px-8 py-4 text-lg inline-block">
+          Order Now 🚀
+        </a>
+      </div>
+    </section>

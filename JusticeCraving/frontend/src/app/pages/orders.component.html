@@ -1,0 +1,136 @@
+<div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Header -->
+      <div class="mb-8">
+        <h1 class="text-4xl font-heading font-bold text-white mb-2">
+          My <span class="text-gradient-gold">Orders</span>
+        </h1>
+        <p class="text-gray-400">Track your order history and current orders</p>
+      </div>
+
+      @if (loading) {
+        <app-loading-spinner />
+      } @else if (orders.length > 0) {
+        <div class="space-y-6">
+          @for (order of orders; track order.id) {
+            <div class="glass-card p-6">
+              <!-- Order Header -->
+              <div class="flex flex-wrap items-start justify-between mb-4 pb-4 border-b border-gray-700">
+                <div>
+                  <h3 class="text-xl font-heading font-semibold text-white mb-1">
+                    Order #{{ order.orderNumber }}
+                  </h3>
+                  <p class="text-sm text-gray-400">
+                    Placed on {{ formatDate(order.createdAt) }}
+                  </p>
+                </div>
+                <div class="flex flex-col items-end gap-2">
+                  <span
+                    [class]="'badge px-4 py-2 rounded-full text-sm font-semibold ' + getStatusClass(order.status)"
+                  >
+                    {{ getStatusText(order.status) }}
+                  </span>
+                  <p class="text-2xl font-bold text-gold-500">
+                    ₹{{ order.totalAmount }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Order Items -->
+              <div class="mb-4">
+                <h4 class="text-lg font-semibold text-white mb-3">Items:</h4>
+                <div class="space-y-2">
+                  @for (item of order.items; track item.id) {
+                    <div class="flex justify-between items-center bg-dark-card p-3 rounded-lg">
+                      <div>
+                        <span class="text-white font-medium">{{ item.foodItemName }}</span>
+                        <span class="text-gray-400 ml-2">x{{ item.quantity }}</span>
+                      </div>
+                      <span class="text-gold-500 font-semibold">₹{{ item.subtotal }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Order Details -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 text-sm">
+                <div>
+                  <p class="text-gray-400 mb-1">Delivery Address:</p>
+                  <p class="text-white">{{ order.deliveryAddress }}</p>
+                </div>
+                <div>
+                  <p class="text-gray-400 mb-1">Phone Number:</p>
+                  <p class="text-white">{{ order.phoneNumber }}</p>
+                </div>
+                @if (order.notes) {
+                  <div class="md:col-span-2">
+                    <p class="text-gray-400 mb-1">Special Instructions:</p>
+                    <p class="text-white">{{ order.notes }}</p>
+                  </div>
+                }
+              </div>
+
+              <!-- Price Breakdown -->
+              <div class="space-y-2 mb-4 bg-dark-card p-4 rounded-lg">
+                <div class="flex justify-between text-sm text-gray-300">
+                  <span>Subtotal:</span>
+                  <span>₹{{ order.subtotal }}</span>
+                </div>
+                @if (order.discountAmount > 0) {
+                  <div class="flex justify-between text-sm text-green-500">
+                    <span>Discount:</span>
+                    <span>-₹{{ order.discountAmount }}</span>
+                  </div>
+                }
+                <div class="flex justify-between text-sm text-gray-300">
+                  <span>Delivery Fee:</span>
+                  <span>₹{{ order.deliveryFee }}</span>
+                </div>
+                <div class="flex justify-between text-sm text-gray-300">
+                  <span>Tax:</span>
+                  <span>₹{{ order.taxAmount }}</span>
+                </div>
+                <div class="border-t border-gray-700 pt-2 flex justify-between font-bold">
+                  <span class="text-white">Total:</span>
+                  <span class="text-gold-500">₹{{ order.totalAmount }}</span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="flex gap-3">
+                @if (order.status === 'PLACED' || order.status === 'PENDING') {
+                  <button
+                    (click)="cancelOrder(order.id)"
+                    [disabled]="cancelling === order.id"
+                    class="btn-secondary px-6 py-2 text-sm"
+                  >
+                    @if (cancelling === order.id) {
+                      Cancelling...
+                    } @else {
+                      Cancel Order
+                    }
+                  </button>
+                }
+                @if (order.estimatedDeliveryTimeMinutes) {
+                  <div class="flex items-center text-sm text-gray-400">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Est. delivery: {{ order.estimatedDeliveryTimeMinutes }} mins
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <!-- No Orders -->
+        <div class="text-center py-16">
+          <div class="text-6xl mb-4">📦</div>
+          <h3 class="text-2xl font-heading font-semibold text-white mb-2">No orders yet</h3>
+          <p class="text-gray-400 mb-6">Start ordering to see your order history here</p>
+          <a routerLink="/menu" class="btn-primary px-8 py-3 inline-block">
+            Browse Menu
+          </a>
+        </div>
+      }
+    </div>

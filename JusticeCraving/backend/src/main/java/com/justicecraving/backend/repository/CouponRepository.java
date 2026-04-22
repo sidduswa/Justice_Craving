@@ -1,0 +1,30 @@
+package com.justicecraving.backend.repository;
+
+import com.justicecraving.backend.model.Coupon;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface CouponRepository extends JpaRepository<Coupon, Long> {
+
+    Optional<Coupon> findByCode(String code);
+
+    Boolean existsByCode(String code);
+
+    List<Coupon> findByIsActiveTrue();
+
+    @Query("SELECT c FROM Coupon c WHERE c.isActive = true AND " +
+            "c.validFrom <= :now AND c.validUntil >= :now AND " +
+            "(c.usageLimit IS NULL OR c.usageCount < c.usageLimit)")
+    List<Coupon> findValidCoupons(LocalDateTime now);
+
+    @Query("SELECT c FROM Coupon c WHERE c.code = :code AND c.isActive = true AND " +
+            "c.validFrom <= :now AND c.validUntil >= :now AND " +
+            "(c.usageLimit IS NULL OR c.usageCount < c.usageLimit)")
+    Optional<Coupon> findValidCouponByCode(String code, LocalDateTime now);
+}
